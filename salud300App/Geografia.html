@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Humanoid - Geografía</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Humanoid • Geografía</h1>
+        <nav>
+            <a class="btn-nav" href="index.html#seleccion" title="Volver a materias">← Volver a materias</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Geografía para sexto grado</h2>
+            <p>Selecciona un continente y observa su imagen / mapa.</p>
+        </section>
+
+        <section class="comparativo">
+            <h3>Continentes</h3>
+            <div class="tarjetas" id="continentes">
+                <button class="boton-materia" data-cont="america-norte"><span>América del Norte</span></button>
+                <button class="boton-materia" data-cont="america-sur"><span>América del Sur</span></button>
+                <button class="boton-materia" data-cont="europa"><span>Europa</span></button>
+                <button class="boton-materia" data-cont="asia"><span>Asia</span></button>
+                <button class="boton-materia" data-cont="africa"><span>África</span></button>
+                <button class="boton-materia" data-cont="oceania"><span>Oceanía</span></button>
+            </div>
+        </section>
+
+        <section class="contenido" id="preview-cont">
+            <h3 id="titulo-continente">Selecciona un continente</h3>
+            <img id="imagen-continente"
+                 src="https://via.placeholder.com/840x420/00FFFF/000000?text=Selecciona+un+continente"
+                 alt="continente seleccionado" />
+            <p id="texto-continente">Aquí aparecerá la imagen y descripción.</p>
+        </section>
+
+        <section class="botones-destino">
+            <p>Otras materias</p>
+            <a class="btn-nav" href="matematicas.html">Ir a Matemáticas</a>
+            <a class="btn-nav" href="ciencias.html">Ir a Ciencias</a>
+        </section>
+    </main>
+
+    <footer>Geografía interactiva con botones de continente.</footer>
+
+    <script>
+        const datosContinentes = {
+            "america-norte": {
+                titulo: "América del Norte",
+                texto: "Países como México, EE.UU. y Canadá. Terreno variado y climas fríos/calidos.",
+                imagen: "https://via.placeholder.com/840x420/0B6623/FFFFFF?text=Am%C3%A9rica+del+Norte"
+                // Reemplazar por local: img/continentes/america_norte.jpg
+            },
+            "america-sur": {
+                titulo: "América del Sur",
+                texto: "Selvas, cordilleras y pampas. Ej: Brasil, Argentina, Chile.",
+                imagen: "https://via.placeholder.com/840x420/FF7518/000000?text=Am%C3%A9rica+del+Sur"
+                // Reemplazar por local: img/continentes/america_sur.jpg
+            },
+            europa: {
+                titulo: "Europa",
+                texto: "Sede de civilizaciones antiguas y diversidad cultural.",
+                imagen: "https://via.placeholder.com/840x420/8A2BE2/FFFFFF?text=Europa"
+                // Reemplazar por local: img/continentes/europa.jpg
+            },
+            asia: {
+                titulo: "Asia",
+                texto: "El continente más grande, con geografía extrema y población alta.",
+                imagen: "https://via.placeholder.com/840x420/39FF14/000000?text=Asia"
+                // Reemplazar por local: img/continentes/asia.jpg
+            },
+            africa: {
+                titulo: "África",
+                texto: "Sabana, desierto y selva. Historia de ríos Nilo y Níger.",
+                imagen: "https://via.placeholder.com/840x420/00FFFF/000000?text=%C3%81frica"
+                // Reemplazar por local: img/continentes/africa.jpg
+            },
+            oceania: {
+                titulo: "Oceanía",
+                texto: "Islas, Australia y océanos. Biodiversidad única.",
+                imagen: "https://via.placeholder.com/840x420/#FF7518/000000?text=Ocean%C3%ADa"
+                // Reemplazar por local: img/continentes/oceania.jpg
+            }
+        };
+
+        const botones = document.querySelectorAll("#continentes .boton-materia");
+        const titulo = document.getElementById("titulo-continente");
+        const imagen = document.getElementById("imagen-continente");
+        const texto = document.getElementById("texto-continente");
+
+        botones.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const cont = btn.dataset.cont;
+                const datos = datosContinentes[cont];
+                if (!datos) return;
+                titulo.textContent = datos.titulo;
+                texto.textContent = datos.texto;
+                imagen.src = datos.imagen;
+                imagen.alt = datos.titulo;
+            });
+        });
+    </script>
+</body>
+</html>

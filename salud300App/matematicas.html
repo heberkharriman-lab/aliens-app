@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Humanoid - Matemáticas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Humanoid • Matemáticas</h1>
+        <nav>
+            <!-- vuelve al listado de materias -->
+            <a class="btn-nav" href="index.html#seleccion" title="Volver a selección de materias">← Volver a materias</a>
+        </nav>
+    </header>
+
+    <main>
+        <section aria-label="Introducción Matemáticas">
+            <h2>Matemáticas para sexto grado</h2>
+            <p>Representación visual de tendencias cuantitativas: temperatura global y plástico.</p>
+        </section>
+
+        <section class="comparativo" aria-label="Gráfica de variaciones">
+            <h3>Gráfica (tendencias reales)</h3>
+
+            <!-- SVG gráfico simple (sin librerías externas) -->
+            <svg viewBox="0 0 480 280" width="100%" height="280" aria-label="Gráfica de aumento de temperatura y residuos plásticos">
+                <!-- Ejes -->
+                <line x1="40" y1="20" x2="40" y2="240" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="40" y1="240" x2="460" y2="240" stroke="#FFFFFF" stroke-width="2"/>
+
+                <!-- Leyenda -->
+                <text x="60" y="30" fill="#FF7518" font-size="12">Temp. (°C)</text>
+                <text x="220" y="30" fill="#39FF14" font-size="12">Plásticos (Mt)</text>
+
+                <!--  Temperaturas históricas -->
+                <polyline fill="none" stroke="#FF7518" stroke-width="3" points="
+                    40,210 
+                    140,200 
+                    220,188 
+                    300,178 
+                    380,170 
+                    460,163
+                "/>
+
+                <!-- Residuos plásticos -->
+                <polyline fill="none" stroke="#39FF14" stroke-width="3" points="
+                    40,235 
+                    140,212 
+                    220,190 
+                    300,170 
+                    380,152 
+                    460,140
+                "/>
+
+                <!-- División y etiquetas de eje x -->
+                <text x="40" y="255" fill="#FFFFFF" font-size="11">1990</text>
+                <text x="135" y="255" fill="#FFFFFF" font-size="11">2000</text>
+                <text x="215" y="255" fill="#FFFFFF" font-size="11">2010</text>
+                <text x="295" y="255" fill="#FFFFFF" font-size="11">2020</text>
+                <text x="375" y="255" fill="#FFFFFF" font-size="11">2030</text>
+                <text x="455" y="255" fill="#FFFFFF" font-size="11">2040</text>
+
+                <!-- etiquetas verticales -->
+                <text x="4" y="214" fill="#FFFFFF" font-size="10">0</text>
+                <text x="4" y="188" fill="#FFFFFF" font-size="10">0.3</text>
+                <text x="4" y="162" fill="#FFFFFF" font-size="10">0.6</text>
+            </svg>
+
+            <p>
+                Explicación: la línea naranja es la temperatura media global (Aumento 1990-2040),
+                la línea verde es el crecimiento de residuos plásticos en millones de toneladas.
+            </p>
+        </section>
+
+        <section class="botones-destino" aria-label="Siguiente materia">
+            <p>Ver otra materia:</p>
+            <a class="btn-nav" href="historia.html" title="Ir a Historia">Ir a Historia</a>
+            <a class="btn-nav" href="geografia.html" title="Ir a Geografía">Ir a Geografía</a>
+        </section>
+    </main>
+
+    <footer>
+        Ajusta valores, agrega datos reales y cambia la gráfica por una local si prefieres.
+    </footer>
+</body>
+</html>

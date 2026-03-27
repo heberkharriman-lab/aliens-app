@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Humanoid - Inicio</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Humanoid</h1>
+        <nav>
+            <button id="btn-atras" type="button" hidden>← Atrás</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Pantalla de inicio -->
+        <section id="inicio" class="pantalla activo" aria-label="Pantalla de inicio">
+            <!--Quiero que el logo se quede aqui-->
+            <img src="Logo de alien/Frame 1.svg" alt="" style="width: 200px;">
+            <p>Selecciona una materia y descubre explicaciones visuales para sexto grado.</p>
+            <button id="btn-comenzar" class="boton-principal" type="button">Comenzar</button>
+        </section>
+
+        <!-- Pantalla de selección de materia -->
+        <section id="seleccion" class="pantalla" aria-label="Seleccionar materia">
+            <h2>Elige una materia</h2>
+            <div class="tarjetas">
+                <button class="boton-materia" data-materia="historia">
+                    <span>Historia</span>
+                    <small>Aprende sobre pasado y civilizaciones</small>
+                </button>
+                <button class="boton-materia" data-materia="matematicas">
+                    <span>Matemáticas</span>
+                    <small>Resolver problemas con números</small>
+                </button>
+                <button class="boton-materia" data-materia="geografia">
+                    <span>Geografía</span>
+                    <small>Explora mapas y regiones</small>
+                </button>
+                <button class="boton-materia" data-materia="ciencias">
+                    <span>Ciencias</span>
+                    <small>Comprende la naturaleza y los experimentos</small>
+                </button>
+                <button class="boton-materia" data-materia="idiomas">
+                    <span>Idiomas</span>
+                    <small>Descubre nuevas palabras y formas de hablar</small>
+                </button>
+            </div>
+        </section>
+
+        <!-- Pantalla de contenido (integrada para cada materia) -->
+        <section id="contenido" class="pantalla contenido" aria-label="Contenido de la materia">
+            <h2 id="titulo-contenido">Materia</h2>
+            <img id="imagen-contenido" src="" alt="Explicación visual" />
+            <p id="texto-contenido">Aquí verás una imagen y explicación del tema seleccionado.</p>
+        </section>
+
+        <!-- Sección Historia -->
+        <section id="historia" class="pantalla" aria-label="Historia">
+            <h2>Historia para sexto grado</h2>
+            <p>Repaso visual de evolución del hombre y sus etapas en el tiempo.</p>
+            <h3>Cuadro comparativo: evolución del hombre</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etapa</th>
+                        <th>Características</th>
+                        <th>Icono / imagen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Australopiteco</td>
+                        <td>Andar bípedo, herramientas de piedra simple.</td>
+                        <td><div class="icono-cuadro">🦍</div></td>
+                    </tr>
+                    <tr>
+                        <td>Homo habilis</td>
+                        <td>Mayor uso de herramientas, cerebro más grande.</td>
+                        <td><div class="icono-cuadro">🪓</div></td>
+                    </tr>
+                    <tr>
+                        <td>Homo erectus</td>
+                        <td>Fuego controlado, migraciones fuera de África.</td>
+                        <td><div class="icono-cuadro">🔥</div></td>
+                    </tr>
+                    <tr>
+                        <td>Neandertal</td>
+                        <td>Sociedades cazadoras, primeros rituales.</td>
+                        <td><div class="icono-cuadro">🛡️</div></td>
+                    </tr>
+                    <tr>
+                        <td>Homo sapiens</td>
+                        <td>Arte, comunicación compleja, tecnología avanzada.</td>
+                        <td><div class="icono-cuadro">🧠</div></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>Imagen explicativa</h3>
+            <img src="https://via.placeholder.com/840x420/0B6623/FFFFFF?text=Evoluci%C3%B3n+del+hombre" alt="Evolución del hombre">
+            <p>Cambia esta imagen por una local en <code>img/evolucion_humano.jpg</code>.</p>
+            <div class="botones-destino">
+                <p>Continuar a otra materia:</p>
+                <button class="btn-nav" data-materia="matematicas">Ir a Matemáticas</button>
+            </div>
+        </section>
+
+        <!-- Sección Matemáticas -->
+        <section id="matematicas" class="pantalla" aria-label="Matemáticas">
+            <h2>Matemáticas para sexto grado</h2>
+            <p>Representación visual de tendencias cuantitativas: temperatura global y plástico.</p>
+            <h3>Gráfica (tendencias reales)</h3>
+            <svg viewBox="0 0 480 280" width="100%" height="280" aria-label="Gráfica de aumento de temperatura y residuos plásticos">
+                <line x1="40" y1="20" x2="40" y2="240" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="40" y1="240" x2="460" y2="240" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="60" y="30" fill="#FF7518" font-size="12">Temp. (°C)</text>
+                <text x="220" y="30" fill="#39FF14" font-size="12">Plásticos (Mt)</text>
+                <polyline fill="none" stroke="#FF7518" stroke-width="3" points="40,210 140,200 220,188 300,178 380,170 460,163"/>
+                <polyline fill="none" stroke="#39FF14" stroke-width="3" points="40,235 140,212 220,190 300,170 380,152 460,140"/>
+                <text x="40" y="255" fill="#FFFFFF" font-size="11">1990</text>
+                <text x="135" y="255" fill="#FFFFFF" font-size="11">2000</text>
+                <text x="215" y="255" fill="#FFFFFF" font-size="11">2010</text>
+                <text x="295" y="255" fill="#FFFFFF" font-size="11">2020</text>
+                <text x="375" y="255" fill="#FFFFFF" font-size="11">2030</text>
+                <text x="455" y="255" fill="#FFFFFF" font-size="11">2040</text>
+                <text x="4" y="214" fill="#FFFFFF" font-size="10">0</text>
+                <text x="4" y="188" fill="#FFFFFF" font-size="10">0.3</text>
+                <text x="4" y="162" fill="#FFFFFF" font-size="10">0.6</text>
+            </svg>
+            <p>Explicación: la línea naranja es la temperatura media global, la línea verde es el crecimiento de residuos plásticos.</p>
+            <div class="botones-destino">
+                <p>Ver otra materia:</p>
+                <button class="btn-nav" data-materia="historia">Ir a Historia</button>
+                <button class="btn-nav" data-materia="geografia">Ir a Geografía</button>
+            </div>
+        </section>
+
+        <!-- Sección Geografía -->
+        <section id="geografia" class="pantalla" aria-label="Geografía">
+            <h2>Geografía para sexto grado</h2>
+            <p>Selecciona un continente y observa su imagen / mapa.</p>
+            <h3>Continentes</h3>
+            <div class="tarjetas" id="continentes">
+                <button class="boton-materia" data-cont="america-norte"><span>América del Norte</span></button>
+                <button class="boton-materia" data-cont="america-sur"><span>América del Sur</span></button>
+                <button class="boton-materia" data-cont="europa"><span>Europa</span></button>
+                <button class="boton-materia" data-cont="asia"><span>Asia</span></button>
+                <button class="boton-materia" data-cont="africa"><span>África</span></button>
+                <button class="boton-materia" data-cont="oceania"><span>Oceanía</span></button>
+            </div>
+            <h3 id="titulo-continente">Selecciona un continente</h3>
+            <img id="imagen-continente" src="https://via.placeholder.com/840x420/00FFFF/000000?text=Selecciona+un+continente" alt="continente seleccionado" />
+            <p id="texto-continente">Aquí aparecerá la imagen y descripción.</p>
+            <div class="botones-destino">
+                <p>Otras materias</p>
+                <button class="btn-nav" data-materia="matematicas">Ir a Matemáticas</button>
+                <button class="btn-nav" data-materia="ciencias">Ir a Ciencias</button>
+            </div>
+        </section>
+
+        <!-- Sección Ciencias -->
+        <section id="ciencias" class="pantalla" aria-label="Ciencias">
+            <h2>Ciencias para sexto grado</h2>
+            <p>Exploramos problemas ambientales actuales, como el cambio climático.</p>
+            <h3>El cambio climático: un problema global</h3>
+            <p>El cambio climático es el aumento de la temperatura de la Tierra causado por actividades humanas.</p>
+            <img src="https://via.placeholder.com/840x420/8A2BE2/FFFFFF?text=Cambio+clim%C3%A1tico" alt="Cambio climático">
+            <h3>Consecuencias</h3>
+            <ul>
+                <li><strong>Deshielos polares:</strong> Aumento del nivel del mar.</li>
+                <li><strong>Sequías y tormentas:</strong> Más sequías y tormentas intensas.</li>
+                <li><strong>Pérdida de biodiversidad:</strong> Animales y plantas desaparecen.</li>
+                <li><strong>Impacto en la salud:</strong> Más enfermedades por calor.</li>
+            </ul>
+            <img src="https://via.placeholder.com/600x300/FF7518/000000?text=Consecuencias+del+cambio+clim%C3%A1tico" alt="Consecuencias">
+            <h3>Posibles soluciones</h3>
+            <ul>
+                <li><strong>Usar energías renovables:</strong> Solar, eólica.</li>
+                <li><strong>Reducir emisiones:</strong> Caminar, reciclar.</li>
+                <li><strong>Educación:</strong> Aprender y apoyar leyes.</li>
+            </ul>
+            <img src="https://via.placeholder.com/600x300/39FF14/000000?text=Soluciones+al+cambio+clim%C3%A1tico" alt="Soluciones">
+            <div class="botones-destino">
+                <p>Otras materias</p>
+                <button class="btn-nav" data-materia="geografia">Ir a Geografía</button>
+                <button class="btn-nav" data-materia="idiomas">Ir a Idiomas</button>
+            </div>
+        </section>
+
+        <!-- Sección Idiomas -->
+        <section id="idiomas" class="pantalla" aria-label="Idiomas">
+            <h2>Inglés para sexto grado</h2>
+            <p>Aprende vocabulario sobre plantas en inglés.</p>
+            <h3>Partes de una planta (Parts of a Plant)</h3>
+            <ul>
+                <li><strong>Raíz (Root):</strong> Absorbe agua y nutrientes.</li>
+                <li><strong>Tallo (Stem):</strong> Soporta las hojas.</li>
+                <li><strong>Hojas (Leaves):</strong> Hacen fotosíntesis.</li>
+                <li><strong>Flores (Flowers):</strong> Producen semillas.</li>
+                <li><strong>Frutos (Fruits):</strong> Protegen las semillas.</li>
+            </ul>
+            <img src="https://via.placeholder.com/840x420/39FF14/000000?text=Partes+de+la+planta" alt="Partes de la planta">
+            <h3>Funciones de las partes (Functions)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parte (Part)</th>
+                        <th>Función (Function)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Raíz</td>
+                        <td>Absorber agua y nutrientes</td>
+                    </tr>
+                    <tr>
+                        <td>Tallo</td>
+                        <td>Soportar y transportar</td>
+                    </tr>
+                    <tr>
+                        <td>Hojas</td>
+                        <td>Hacer fotosíntesis</td>
+                    </tr>
+                    <tr>
+                        <td>Flores</td>
+                        <td>Reproducirse</td>
+                    </tr>
+                    <tr>
+                        <td>Frutos</td>
+                        <td>Proteger semillas</td>
+                    </tr>
+                </tbody>
+            </table>
+            <img src="https://via.placeholder.com/600x300/8A2BE2/FFFFFF?text=Funciones+de+las+partes" alt="Funciones de las partes">
+            <div class="botones-destino">
+                <p>Otras materias</p>
+                <button class="btn-nav" data-materia="historia">Ir a Historia</button>
+                <button class="btn-nav" data-materia="ciencias">Ir a Ciencias</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Diseñado para una demo de navegación entre pantallas.
+    </footer>
+
+    <script>
+        const pantallaInicio = document.getElementById("inicio");
+        const pantallaSeleccion = document.getElementById("seleccion");
+        const pantallaContenido = document.getElementById("contenido");
+        const pantallaHistoria = document.getElementById("historia");
+        const pantallaMatematicas = document.getElementById("matematicas");
+        const pantallaGeografia = document.getElementById("geografia");
+        const pantallaCiencias = document.getElementById("ciencias");
+        const pantallaIdiomas = document.getElementById("idiomas");
+        const btnComenzar = document.getElementById("btn-comenzar");
+        const btnAtras = document.getElementById("btn-atras");
+        const tarjetas = document.querySelectorAll(".boton-materia");
+        const btnNavs = document.querySelectorAll(".btn-nav");
+
+        const tituloContenido = document.getElementById("titulo-contenido");
+        const imagenContenido = document.getElementById("imagen-contenido");
+        const textoContenido = document.getElementById("texto-contenido");
+
+        const datosMaterias = {
+            historia: {
+                titulo: "Historia - Sexto grado",
+                texto: "En sexto grado vemos civilizaciones antiguas.",
+                imagen: "https://via.placeholder.com/800x450/0B6623/FFFFFF?text=Historia+6%C2%B0+grado"
+            },
+            matematicas: {
+                titulo: "Matemáticas - Sexto grado",
+                texto: "Se estudian fracciones, decimales.",
+                imagen: "https://via.placeholder.com/800x450/FF7518/000000?text=Matem%C3%A1ticas+6%C2%B0+grado"
+            },
+            geografia: {
+                titulo: "Geografía - Sexto grado",
+                texto: "Aprenderás sobre mapas, continentes.",
+                imagen: "https://via.placeholder.com/800x450/00FFFF/000000?text=Geograf%C3%ADa+6%C2%B0+grado"
+            },
+            ciencias: {
+                titulo: "Ciencias - Sexto grado",
+                texto: "Exploraremos el cuerpo humano.",
+                imagen: "https://via.placeholder.com/800x450/8A2BE2/FFFFFF?text=Ciencias+6%C2%B0+grado"
+            },
+            idiomas: {
+                titulo: "Idiomas - Sexto grado",
+                texto: "Practicaremos lectura en distintos idiomas.",
+                imagen: "https://via.placeholder.com/800x450/39FF14/000000?text=Idiomas+6%C2%B0+grado"
+            }
+        };
+
+        const datosContinentes = {
+            "america-norte": {
+                titulo: "América del Norte",
+                texto: "Países como México, EE.UU. y Canadá.",
+                imagen: "https://via.placeholder.com/840x420/0B6623/FFFFFF?text=Am%C3%A9rica+del+Norte"
+            },
+            "america-sur": {
+                titulo: "América del Sur",
+                texto: "Selvas, cordilleras y pampas.",
+                imagen: "https://via.placeholder.com/840x420/FF7518/000000?text=Am%C3%A9rica+del+Sur"
+            },
+            europa: {
+                titulo: "Europa",
+                texto: "Sede de civilizaciones antiguas.",
+                imagen: "https://via.placeholder.com/840x420/8A2BE2/FFFFFF?text=Europa"
+            },
+            asia: {
+                titulo: "Asia",
+                texto: "El continente más grande.",
+                imagen: "https://via.placeholder.com/840x420/39FF14/000000?text=Asia"
+            },
+            africa: {
+                titulo: "África",
+                texto: "Sabana, desierto y selva.",
+                imagen: "https://via.placeholder.com/840x420/00FFFF/000000?text=%C3%81frica"
+            },
+            oceania: {
+                titulo: "Oceanía",
+                texto: "Islas, Australia y océanos.",
+                imagen: "https://via.placeholder.com/840x420/#FF7518/000000?text=Ocean%C3%ADa"
+            }
+        };
+
+        function ocultarPantallas() {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove("activo"));
+        }
+
+        function mostrarPantalla(pantalla) {
+            ocultarPantallas();
+            pantalla.classList.add("activo");
+        }
+
+        btnComenzar.addEventListener("click", () => {
+            mostrarPantalla(pantallaSeleccion);
+            btnAtras.hidden = false;
+        });
+
+        btnAtras.addEventListener("click", () => {
+            mostrarPantalla(pantallaSeleccion);
+            btnAtras.hidden = false;
+        });
+
+        tarjetas.forEach((boton) => {
+            boton.addEventListener("click", () => {
+                const materia = boton.dataset.materia;
+                if (materia === "historia") {
+                    mostrarPantalla(pantallaHistoria);
+                } else if (materia === "matematicas") {
+                    mostrarPantalla(pantallaMatematicas);
+                } else if (materia === "geografia") {
+                    mostrarPantalla(pantallaGeografia);
+                } else if (materia === "ciencias") {
+                    mostrarPantalla(pantallaCiencias);
+                } else if (materia === "idiomas") {
+                    mostrarPantalla(pantallaIdiomas);
+                } else {
+                    const datos = datosMaterias[materia];
+                    if (!datos) return;
+                    tituloContenido.textContent = datos.titulo;
+                    textoContenido.textContent = datos.texto;
+                    imagenContenido.src = datos.imagen;
+                    imagenContenido.alt = datos.titulo;
+                    mostrarPantalla(pantallaContenido);
+                }
+            });
+        });
+
+        btnNavs.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const materia = btn.dataset.materia;
+                if (materia === "historia") mostrarPantalla(pantallaHistoria);
+                else if (materia === "matematicas") mostrarPantalla(pantallaMatematicas);
+                else if (materia === "geografia") mostrarPantalla(pantallaGeografia);
+                else if (materia === "ciencias") mostrarPantalla(pantallaCiencias);
+                else if (materia === "idiomas") mostrarPantalla(pantallaIdiomas);
+            });
+        });
+
+        // Para continentes en geografía
+        const botonesContinentes = document.querySelectorAll("#continentes .boton-materia");
+        const tituloContinente = document.getElementById("titulo-continente");
+        const imagenContinente = document.getElementById("imagen-continente");
+        const textoContinente = document.getElementById("texto-continente");
+
+        botonesContinentes.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const cont = btn.dataset.cont;
+                const datos = datosContinentes[cont];
+                if (!datos) return;
+                tituloContinente.textContent = datos.titulo;
+                textoContinente.textContent = datos.texto;
+                imagenContinente.src = datos.imagen;
+                imagenContinente.alt = datos.titulo;
+            });
+        });
+
+        if (window.location.hash === "#seleccion") {
+            mostrarPantalla(pantallaSeleccion);
+            btnAtras.hidden = false;
+        }
+    </script>
+</body>
+</html>

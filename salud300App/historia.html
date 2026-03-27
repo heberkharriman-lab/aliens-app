@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Humanoid - Historia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Humanoid • Historia</h1>
+        <nav>
+            <a class="btn-nav" href="index.html#seleccion" title="Volver a selección de materias">← Volver a materias</a>
+        </nav>
+    </header>
+
+    <main>
+        <section aria-label="Introducción Historia">
+            <h2>Historia para sexto grado</h2>
+            <p>Repaso visual de evolución del hombre y sus etapas en el tiempo.</p>
+        </section>
+
+        <section class="comparativo" aria-label="Cuadro comparativo de la evolución humana">
+            <h3>Cuadro comparativo: evolución del hombre</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etapa</th>
+                        <th>Características</th>
+                        <th>Icono / imagen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Australopiteco</td>
+                        <td>Andar bípedo, herramientas de piedra simple.</td>
+                        <td>
+                            <div class="icono-cuadro">🦍</div>
+                            <!-- Sustituir por imagen real:
+                            <img src="img/australopiteco.png" alt="Australopiteco">
+                            -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Homo habilis</td>
+                        <td>Mayor uso de herramientas, cerebro más grande.</td>
+                        <td>
+                            <div class="icono-cuadro">🪓</div>
+                            <!-- Sustituir por imagen real:
+                            <img src="img/homo_habilis.png" alt="Homo habilis">
+                            -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Homo erectus</td>
+                        <td>Fuego controlado, migraciones fuera de África.</td>
+                        <td>
+                            <div class="icono-cuadro">🔥</div>
+                            <!-- Sustituir por imagen real:
+                            <img src="img/homo_erectus.png" alt="Homo erectus">
+                            -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Neandertal</td>
+                        <td>Sociedades cazadoras, primeros rituales.</td>
+                        <td>
+                            <div class="icono-cuadro">🛡️</div>
+                            <!-- Sustituir por imagen real:
+                            <img src="img/neandertal.png" alt="Neandertal">
+                            -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Homo sapiens</td>
+                        <td>Arte, comunicación compleja, tecnología avanzada.</td>
+                        <td>
+                            <div class="icono-cuadro">🧠</div>
+                            <!-- Sustituir por imagen real:
+                            <img src="img/homo_sapiens.png" alt="Homo sapiens">
+                            -->
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="contenido" aria-label="Sección de imágenes">
+            <h3>Imagen explicativa</h3>
+            <img src="https://via.placeholder.com/840x420/0B6623/FFFFFF?text=Evoluci%C3%B3n+del+hombre" alt="Evolución del hombre">
+            <p>Cambia esta imagen por una local en <code>img/evolucion_humano.jpg</code> o similar.</p>
+        </section>
+
+        <section class="botones-destino">
+            <p>Continuar a otra materia:</p>
+            <a class="btn-nav" href="matematicas.html" title="Ir a Matemáticas">Ir a Matemáticas</a>
+        </section>
+    </main>
+
+    <footer>
+        En cada materia puedes usar la misma plantilla.
+    </footer>
+
+    <script>
+        // Si se carga con #seleccion desde otra página, abre selección
+        function irASeleccion() {
+            mostrarPantalla(pantallaSeleccion);
+            btnAtras.hidden = false;
+        }
+
+        if (window.location.hash === "#seleccion") {
+            irASeleccion();
+        }
+
+        window.addEventListener("hashchange", () => {
+            if (window.location.hash === "#seleccion") {
+                irASeleccion();
+            }
+        });
+
+        // botón atrás vuelve a selección de materias
+        btnAtras.addEventListener("click", () => {
+            irASeleccion();
+        });
+    </script>
+</body>
+</html>
